@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Article — The Economic Clarity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --ink-soft: #3a3830;
+    --ink-muted: #7a7568;
+    --paper: #faf8f4;
+    --paper-warm: #f2ede4;
+    --rule: #d6d0c4;
+    --accent: #b8390e;
+    --accent-soft: #f0e8e3;
+    --gold: #c49a3c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .topbar-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .topbar-logo span { color: var(--accent); }
+  .topbar-nav { display: flex; gap: 2rem; align-items: center; }
+  .topbar-nav a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .topbar-nav a:hover { color: var(--accent); }
+  .topbar-cta {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper) !important;
+    padding: 8px 18px;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .topbar-cta:hover { background: var(--accent) !important; }
+
+  /* ── DATELINE ── */
+  .dateline {
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  /* ── BACK LINK ── */
+  .back-bar {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 0;
+  }
+  .back-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  /* ── ARTICLE HEADER ── */
+  .article-header {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .article-tag {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 1px;
+    margin-bottom: 1.25rem;
+  }
+  .article-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  .article-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .article-meta-row span { color: var(--rule); }
+
+  /* ── ARTICLE BODY ── */
+  .article-body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+  .article-body p {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    margin-bottom: 1.75rem;
+  }
+  .article-body p:first-child {
+    font-size: 20px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .article-body p:first-child::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4em;
+    font-weight: 700;
+    float: left;
+    line-height: 0.8;
+    margin: 0.05em 0.1em 0 0;
+    color: var(--accent);
+  }
+
+  /* ── STATES ── */
+  .article-loading, .article-error {
+    max-width: 720px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+    text-align: center;
+    color: var(--ink-muted);
+  }
+  .article-loading {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .article-error { font-size: 15px; font-weight: 300; }
+  .article-error a { color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2.5rem 2rem;
+    background: var(--paper);
+  }
+  .footer-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy { font-size: 12px; color: var(--ink-muted); font-weight: 300; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 12px; color: var(--ink-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    .topbar-inner { flex-direction: column; height: auto; padding: 0.75rem 1rem; gap: 0.5rem; }
+    .topbar-nav { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .topbar-nav a { font-size: 12px; }
+    .topbar-cta { padding: 6px 14px; }
+    .article-body p { font-size: 16px; }
+    .article-body p:first-child { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="topbar-logo">The Economic <span>Clarity</span></a>
+    <nav class="topbar-nav">
+      <a href="index.html#mission">Mission</a>
+      <a href="articles.html">Articles</a>
+      <a href="index.html#submit">Submit</a>
+      <a href="index.html#team">Join Team</a>
+      <a href="index.html#subscribe" class="topbar-cta">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<!-- DATELINE -->
+<div class="dateline">Est. 2025 &nbsp;·&nbsp; A Youth Economics &amp; Finance Journal &nbsp;·&nbsp; Open Submissions Now</div>
+
+<!-- BACK -->
+<div class="back-bar">
+  <a href="articles.html" class="back-link">← Back to Archive</a>
+</div>
+
+<!-- ARTICLE CONTENT (populated by JS) -->
+<div id="article-root">
+  <div class="article-loading">Loading article…</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">The Economic <span>Clarity</span></div>
+    <div class="footer-copy">© 2025 The Economic Clarity. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="articles.html">Articles</a>
+      <a href="index.html#submit">Submit</a>
+      <a href="index.html#team">Join</a>
+      <a href="mailto:ayaankhandelwal123@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const root = document.getElementById('article-root');
+
+  function escHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showError(msg) {
+    root.innerHTML = `<div class="article-error">${msg}<br><br><a href="articles.html">← Back to Archive</a></div>`;
+  }
+
+  (async () => {
+    const params = new URLSearchParams(window.location.search);
+    const articleId = params.get('id');
+    if (!articleId) { showError('No article specified.'); return; }
+
+    let a;
+    try {
+      const r = await fetch('/api/articles/' + encodeURIComponent(articleId));
+      if (r.status === 404) { showError('Article not found.'); return; }
+      if (!r.ok)            { showError('Could not load article.'); return; }
+      a = await r.json();
+    } catch (e) {
+      showError('Network error: ' + e.message);
+      return;
+    }
+
+    document.title = `${a.title} — The Economic Clarity`;
+
+    const paragraphs = (a.content || '')
+      .split(/\n\s*\n/)
+      .map(p => p.trim())
+      .filter(p => p.length > 0)
+      .map(p => `<p>${escHtml(p).replace(/\n/g, '<br>')}</p>`)
+      .join('');
+
+    root.innerHTML = `
+      <div class="article-header">
+        <div class="article-tag">${escHtml(a.category)}</div>
+        <h1 class="article-h1">${escHtml(a.title)}</h1>
+        <div class="article-meta-row">
+          ${escHtml(a.author)} <span>·</span> ${escHtml(a.readtime)}
+        </div>
+      </div>
+      <div class="article-body">
+        ${paragraphs}
+      </div>
+    `;
+  })();
+</script>
+</body>
+</html>

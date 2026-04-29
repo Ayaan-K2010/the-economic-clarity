@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Articles — The Economic Clarity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --ink-soft: #3a3830;
+    --ink-muted: #7a7568;
+    --paper: #faf8f4;
+    --paper-warm: #f2ede4;
+    --rule: #d6d0c4;
+    --accent: #b8390e;
+    --accent-soft: #f0e8e3;
+    --gold: #c49a3c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .topbar-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .topbar-logo span { color: var(--accent); }
+  .topbar-nav { display: flex; gap: 2rem; align-items: center; }
+  .topbar-nav a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .topbar-nav a:hover { color: var(--accent); }
+  .topbar-nav a.active { color: var(--accent); }
+  .topbar-cta {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper) !important;
+    padding: 8px 18px;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .topbar-cta:hover { background: var(--accent) !important; color: var(--paper) !important; }
+
+  /* ── DATELINE ── */
+  .dateline {
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 2.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .page-header-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .page-header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+  .page-header-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+
+  /* ── FILTERS ── */
+  .filters {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule);
+  }
+  .filter-btn {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover { border-color: var(--ink-soft); color: var(--ink); }
+  .filter-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* ── ARTICLES GRID ── */
+  .articles-section {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .article-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.15s;
+    display: flex;
+    flex-direction: column;
+  }
+  .article-card:hover { border-color: var(--ink-soft); transform: translateY(-2px); }
+  .article-tag {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 1px;
+    margin-bottom: 0.85rem;
+    align-self: flex-start;
+  }
+  .article-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 0.65rem;
+    flex: 1;
+  }
+  .article-excerpt {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+    margin-top: auto;
+  }
+  .article-meta span { color: var(--rule); }
+
+  .no-articles {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 0;
+    color: var(--ink-muted);
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  /* ── ADMIN UPLOAD ── */
+  .admin-section {
+    background: var(--ink);
+    padding: 5rem 2rem;
+  }
+  .admin-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .admin-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .admin-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #f0ece4;
+    margin-bottom: 0.5rem;
+  }
+  .admin-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: #a09a8e;
+    margin-bottom: 2rem;
+  }
+  .admin-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .admin-form .full { grid-column: 1 / -1; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7a7568;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: #1a1916;
+    border: 1px solid #3a3830;
+    border-radius: 2px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #f0ece4;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #5a5548; }
+  .form-group select option { background: #1a1916; }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .admin-submit {
+    grid-column: 1 / -1;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 2px;
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+  .admin-submit:hover { background: #d4aa4c; }
+  .admin-success {
+    display: none;
+    background: #1a2e1a;
+    border: 1px solid #2a5a2a;
+    border-radius: 2px;
+    padding: 1rem 1.25rem;
+    color: #6abf6a;
+    font-size: 14px;
+    margin-top: 1rem;
+    grid-column: 1 / -1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2.5rem 2rem;
+    background: var(--paper);
+  }
+  .footer-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy { font-size: 12px; color: var(--ink-muted); font-weight: 300; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 12px; color: var(--ink-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.animate { opacity: 0; transform: translateY(24px); }
+  .fade-up.animate.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .articles-grid { grid-template-columns: 1fr; }
+    .admin-form { grid-template-columns: 1fr; }
+    .admin-form .full { grid-column: 1; }
+    .admin-submit { grid-column: 1; }
+    .admin-success { grid-column: 1; }
+    .topbar-inner { flex-direction: column; height: auto; padding: 0.75rem 1rem; gap: 0.5rem; }
+    .topbar-nav { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .topbar-nav a { font-size: 12px; }
+    .topbar-cta { padding: 6px 14px; }
+  }
+  @media (max-width: 1024px) and (min-width: 769px) {
+    .articles-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Make article cards fully clickable links */
+  a.article-card {
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+  }
+  a.article-card:hover .article-title { color: var(--accent); }
+  a.article-card .article-title { transition: color 0.2s; }
+
+  /* Delete button (shown in admin mode) */
+  .delete-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: none;
+    border: 1px solid var(--rule);
+    color: var(--ink-muted);
+    width: 26px;
+    height: 26px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 2;
+    line-height: 1;
+  }
+  .delete-btn:hover { background: #fde8e8; border-color: #c53030; color: #c53030; }
+
+  /* Admin lock row */
+  .admin-lock {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .admin-lock input {
+    flex: 1;
+    min-width: 200px;
+    background: #1a1916;
+    border: 1px solid #3a3830;
+    border-radius: 2px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #f0ece4;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .admin-lock input:focus { border-color: var(--gold); }
+  .admin-lock-btn {
+    background: #3a3830;
+    color: #f0ece4;
+    border: none;
+    border-radius: 2px;
+    padding: 10px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .admin-lock-btn:hover { background: var(--gold); color: var(--ink); }
+  .admin-lock-error { color: #f87171; font-size: 13px; display: none; }
+
+  /* Admin form only shown after unlock */
+  .admin-form-wrap { display: none; }
+  .admin-form-wrap.unlocked { display: block; }
+
+  /* Loading state */
+  .loading-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 0;
+    color: var(--ink-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="topbar-logo">The Economic <span>Clarity</span></a>
+    <nav class="topbar-nav">
+      <a href="index.html#mission">Mission</a>
+      <a href="articles.html" class="active">Articles</a>
+      <a href="index.html#submit">Submit</a>
+      <a href="index.html#team">Join Team</a>
+      <a href="index.html#subscribe" class="topbar-cta">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<!-- DATELINE -->
+<div class="dateline">Est. 2025 &nbsp;·&nbsp; A Youth Economics &amp; Finance Journal &nbsp;·&nbsp; Open Submissions Now</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header fade-up">
+  <div class="page-header-eyebrow">Vol. I, Issue I &nbsp;·&nbsp; All Articles</div>
+  <h1 class="page-header-title">The Archive</h1>
+  <p class="page-header-sub">Every piece published in The Economic Clarity — filtered by topic, written by the next generation.</p>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="Personal Finance">Personal Finance</button>
+  <button class="filter-btn" data-filter="Markets &amp; Analysis">Markets &amp; Analysis</button>
+  <button class="filter-btn" data-filter="Economic Policy">Economic Policy</button>
+  <button class="filter-btn" data-filter="Behavioral Economics">Behavioral Economics</button>
+  <button class="filter-btn" data-filter="International Economics">International Economics</button>
+</div>
+
+<!-- ARTICLES GRID -->
+<div class="articles-section">
+  <div class="articles-grid" id="articles-grid">
+    <div class="loading-msg">Loading articles…</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">The Economic <span>Clarity</span></div>
+    <div class="footer-copy">© 2025 The Economic Clarity. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="articles.html">Articles</a>
+      <a href="index.html#submit">Submit</a>
+      <a href="index.html#team">Join</a>
+      <a href="mailto:ayaankhandelwal123@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let articles = [];
+  let activeFilter = 'all';
+
+  async function loadArticles() {
+    try {
+      const r = await fetch('/api/articles');
+      articles = r.ok ? await r.json() : [];
+    } catch {
+      articles = [];
+    }
+    renderArticles();
+  }
+
+  function renderArticles() {
+    const grid = document.getElementById('articles-grid');
+    const filtered = activeFilter === 'all'
+      ? articles
+      : articles.filter(a => a.category === activeFilter);
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div class="no-articles">No articles in this category yet.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map((a, i) => `
+      <a href="article.html?id=${encodeURIComponent(a.id)}" class="article-card fade-up" style="transition-delay:${(i % 3) * 0.08}s;">
+        <div class="article-tag">${escHtml(a.category)}</div>
+        <div class="article-title">${escHtml(a.title)}</div>
+        <div class="article-excerpt">${escHtml(a.excerpt)}</div>
+        <div class="article-meta">
+          ${escHtml(a.author)} <span>·</span> ${escHtml(a.readtime)}
+        </div>
+      </a>
+    `).join('');
+
+    requestAnimationFrame(() => revealInView());
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      activeFilter = this.dataset.filter;
+      renderArticles();
+    });
+  });
+
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  document.querySelectorAll('.fade-up').forEach(el => {
+    if (el.getBoundingClientRect().top > vh) el.classList.add('animate');
+  });
+  function revealInView() {
+    document.querySelectorAll('.fade-up.animate').forEach(el => {
+      if (el.getBoundingClientRect().top < (window.innerHeight || document.documentElement.clientHeight)) {
+        el.classList.add('visible');
+      }
+    });
+  }
+  window.addEventListener('scroll', revealInView, { passive: true });
+
+  function escHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  loadArticles();
+</script>
+</body>
+</html>

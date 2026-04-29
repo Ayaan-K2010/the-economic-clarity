@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Economic Clarity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --ink-soft: #3a3830;
+    --ink-muted: #7a7568;
+    --paper: #faf8f4;
+    --paper-warm: #f2ede4;
+    --rule: #d6d0c4;
+    --accent: #b8390e;
+    --accent-soft: #f0e8e3;
+    --gold: #c49a3c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .topbar-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .topbar-logo span { color: var(--accent); }
+  .topbar-nav { display: flex; gap: 2rem; align-items: center; }
+  .topbar-nav a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .topbar-nav a:hover { color: var(--accent); }
+  .topbar-cta {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper) !important;
+    padding: 8px 18px;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .topbar-cta:hover { background: var(--accent) !important; color: var(--paper) !important; }
+
+  /* ── DATELINE ── */
+  .dateline {
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 5rem 2rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-left {}
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 62px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-body {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #962e0b; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-block;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--ink-soft); transform: translateY(-1px); }
+
+  .hero-right {
+    position: relative;
+  }
+  .hero-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 2.5rem;
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px;
+    right: -8px; bottom: -8px;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    z-index: -1;
+  }
+  .hero-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+  .hero-card-excerpt {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  .hero-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .hero-card-meta span { color: var(--rule); }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 1px;
+    margin-bottom: 1rem;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat {
+    padding: 0 2rem;
+    border-right: 1px solid var(--rule);
+    text-align: center;
+  }
+  .stat:first-child { padding-left: 0; }
+  .stat:last-child { border-right: none; padding-right: 0; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .stat-num em { color: var(--accent); font-style: normal; }
+  .stat-label {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── MISSION ── */
+  .mission {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+  .mission-inner { max-width: 760px; margin: 0 auto; }
+  .mission-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .mission-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3.5vw, 38px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.45;
+    color: #f0ece4;
+    margin-bottom: 2rem;
+  }
+  .mission-body {
+    font-size: 16px;
+    font-weight: 300;
+    color: #a09a8e;
+    line-height: 1.75;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ── PILLARS ── */
+  .pillars {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .section-rule { flex: 1; height: 1px; background: var(--rule); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .pillar {
+    background: var(--paper);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+  }
+  .pillar:hover { background: var(--paper-warm); }
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--rule);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+  .pillar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+  .pillar-body {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  /* ── SUBMIT ── */
+  .submit {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    border-bottom: 1px solid var(--rule);
+  }
+  .submit-left .section-title { margin-bottom: 1rem; }
+  .submit-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+  .submit-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+  .tag {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 1px;
+    color: var(--ink-soft);
+  }
+  .submit-right {}
+  .form-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 2.5rem;
+  }
+  .form-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-submit {
+    width: 100%;
+    background: var(--accent);
+    color: var(--paper);
+    border: none;
+    border-radius: 2px;
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: #962e0b; }
+
+  /* ── JOIN TEAM ── */
+  .join {
+    background: var(--paper-warm);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 5rem 2rem;
+  }
+  .join-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .join-left .section-title { margin-bottom: 1rem; }
+  .join-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+  .roles-list { display: flex; flex-direction: column; gap: 12px; }
+  .role-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 14px 18px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  .role-item:hover { border-color: var(--ink-soft); }
+  .role-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .role-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    flex: 1;
+  }
+  .role-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-muted);
+  }
+
+  /* ── SUBSCRIBE ── */
+  .subscribe {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+  }
+  .subscribe .section-title { margin-bottom: 0.75rem; }
+  .subscribe-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+  }
+  .subscribe-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .subscribe-form input {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 13px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .subscribe-form input:focus { border-color: var(--accent); }
+  .subscribe-form button {
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    padding: 13px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .subscribe-form button:hover { background: var(--accent); border-color: var(--accent); }
+  .subscribe-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2.5rem 2rem;
+    background: var(--paper);
+  }
+  .footer-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 300;
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── FORM STATUS ── */
+  .form-status {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 2px;
+    font-size: 13px;
+    margin-top: 1rem;
+    line-height: 1.5;
+  }
+  .form-status.is-ok    { display: block; background: #e6f4ec; border: 1px solid #1D9E75; color: #1D6B52; }
+  .form-status.is-error { display: block; background: #fde8e8; border: 1px solid #c53030; color: #8a1f1f; }
+  .subscribe-status {
+    display: none;
+    margin-top: 0.75rem;
+    font-size: 13px;
+  }
+  .subscribe-status.is-ok    { display: block; color: #1D6B52; }
+  .subscribe-status.is-error { display: block; color: #c53030; }
+  .form-submit[disabled], .subscribe-form button[disabled] { opacity: 0.65; cursor: not-allowed; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.animate { opacity: 0; transform: translateY(24px); }
+  .fade-up.animate.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .hero, .submit, .join-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--rule); padding: 1.5rem 0; text-align: left; }
+    .stat:last-child { border-bottom: none; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .topbar-inner { flex-direction: column; height: auto; padding: 0.75rem 1rem; gap: 0.5rem; }
+    .topbar-nav { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .topbar-nav a { font-size: 12px; }
+    .topbar-cta { padding: 6px 14px; }
+    .subscribe-form { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#" class="topbar-logo">The Economic <span>Clarity</span></a>
+    <nav class="topbar-nav">
+      <a href="#mission">Mission</a>
+      <a href="articles.html">Articles</a>
+      <a href="#submit">Submit</a>
+      <a href="#team">Join Team</a>
+      <a href="#subscribe" class="topbar-cta">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<!-- DATELINE -->
+<div class="dateline">Est. 2025 &nbsp;·&nbsp; A Youth Economics & Finance Journal &nbsp;·&nbsp; Open Submissions Now</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left fade-up">
+    <div class="hero-eyebrow">Vol. I, Issue I &nbsp;·&nbsp; Inaugural Edition</div>
+    <h1 class="hero-title">Where young minds <em>analyze</em> the economy.</h1>
+    <p class="hero-body">The Economic Clarity is a student-run journal publishing rigorous, accessible writing on economics, financial markets, and policy — written by the next generation of thinkers, for everyone.</p>
+    <div class="hero-actions">
+      <a href="#submit" class="btn-primary">Submit an Article</a>
+      <a href="#mission" class="btn-secondary">Learn More</a>
+    </div>
+  </div>
+  <div class="hero-right fade-up" style="transition-delay: 0.15s;" id="hero-right">
+    <a class="hero-card" id="hero-card" href="articles.html" style="display:block; text-decoration:none; color:inherit;">
+      <div class="hero-card-label" id="hero-card-label">Latest from the Archive</div>
+      <div class="hero-tag" id="hero-card-tag">Financial Literacy</div>
+      <div class="hero-card-title" id="hero-card-title">Browse the archive →</div>
+      <div class="hero-card-excerpt" id="hero-card-excerpt">Once articles are published, the latest one appears here. Open the archive to see everything we've published.</div>
+      <div class="hero-card-meta" id="hero-card-meta">
+        The Economic Clarity <span>·</span> Updated quarterly
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="mission">
+  <div class="stat fade-up">
+    <div class="stat-num">12<em>+</em></div>
+    <div class="stat-label">Topics covered per issue</div>
+  </div>
+  <div class="stat fade-up" style="transition-delay:0.1s;">
+    <div class="stat-num">100<em>%</em></div>
+    <div class="stat-label">Student-authored content</div>
+  </div>
+  <div class="stat fade-up" style="transition-delay:0.2s;">
+    <div class="stat-num">0<em>$</em></div>
+    <div class="stat-label">Cost to read or submit</div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="mission-inner fade-up">
+    <div class="mission-eyebrow">Our Mission</div>
+    <p class="mission-quote">"Financial literacy is not a privilege. It is a foundation — and we're building it, one article at a time."</p>
+    <p class="mission-body">The Economic Clarity exists to close the financial knowledge gap among young people. We publish honest, well-researched analysis on the economic forces shaping our world — from personal finance to global markets — written by high schoolers who refuse to wait to have a voice.</p>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars">
+  <div class="section-header">
+    <span class="section-eyebrow">What We Cover</span>
+    <div class="section-rule"></div>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar fade-up">
+      <div class="pillar-num">01</div>
+      <div class="pillar-title">Personal Finance</div>
+      <div class="pillar-body">Budgeting, investing, credit, student loans, and the financial decisions that matter most to young people navigating the real world.</div>
+    </div>
+    <div class="pillar fade-up" style="transition-delay:0.1s;">
+      <div class="pillar-num">02</div>
+      <div class="pillar-title">Markets & Analysis</div>
+      <div class="pillar-body">Equity markets, interest rates, commodities, and data-driven analysis of economic trends shaping the global financial landscape.</div>
+    </div>
+    <div class="pillar fade-up" style="transition-delay:0.2s;">
+      <div class="pillar-num">03</div>
+      <div class="pillar-title">Economic Policy</div>
+      <div class="pillar-body">Fiscal and monetary policy, trade, inflation, and the political economy decisions that affect every household in America and beyond.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBMIT -->
+<section class="submit" id="submit">
+  <div class="submit-left fade-up">
+    <div class="section-header">
+      <span class="section-eyebrow">Submit</span>
+      <div class="section-rule"></div>
+    </div>
+    <h2 class="section-title">Your analysis deserves to be read.</h2>
+    <p class="submit-body">We accept original articles from high school students on any topic within economics or finance. No prior publication experience needed — just a rigorous argument, honest data, and a clear point of view.</p>
+    <div class="submit-tags">
+      <span class="tag">800–2,000 words</span>
+      <span class="tag">APA Citation</span>
+      <span class="tag">Original Work</span>
+      <span class="tag">Peer Reviewed</span>
+      <span class="tag">Any High School</span>
+    </div>
+    <a href="#submit-form" class="btn-primary">Submit Your Article</a>
+  </div>
+  <div class="submit-right fade-up" style="transition-delay:0.15s;" id="submit-form">
+    <form class="form-card" id="article-form" novalidate>
+      <h3>Article Submission</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="you@school.edu" required>
+      </div>
+      <div class="form-group">
+        <label>School Name</label>
+        <input type="text" name="school" placeholder="High school or institution">
+      </div>
+      <div class="form-group">
+        <label>Article Title</label>
+        <input type="text" name="article_title" placeholder="Working title is fine" required>
+      </div>
+      <div class="form-group">
+        <label>Topic Area</label>
+        <select name="topic">
+          <option value="">Select a category</option>
+          <option>Personal Finance</option>
+          <option>Markets & Analysis</option>
+          <option>Economic Policy</option>
+          <option>Behavioral Economics</option>
+          <option>International Economics</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Brief Abstract (2–3 sentences)</label>
+        <textarea name="abstract" placeholder="Summarize your article's argument and key insight..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Submit for Review →</button>
+      <div class="form-status" id="submit-status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- JOIN TEAM -->
+<section class="join" id="team">
+  <div class="join-inner">
+    <div class="join-left fade-up">
+      <div class="section-header">
+        <span class="section-eyebrow">Join the Team</span>
+        <div class="section-rule"></div>
+      </div>
+      <h2 class="section-title">Help shape the conversation.</h2>
+      <p class="join-body">We're building an editorial team that cares about financial literacy as much as writing quality. No experience required — just intellectual curiosity and a commitment to doing the work well.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSesIAAcKNpaI6zyJfHXRaazDUBQDr39O11p9xLJs2sJXDxIEw/viewform?usp=header" target="_blank" class="btn-primary">Apply to Join →</a>
+    </div>
+    <div class="join-right fade-up" style="transition-delay:0.15s;">
+      <div class="roles-list">
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-name">Section Editor</div>
+          <div class="role-desc">Substantive review & feedback</div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-name">Copy Editor</div>
+          <div class="role-desc">Grammar, style & citations</div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-name">Fact Checker</div>
+          <div class="role-desc">Data verification & sourcing</div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-name">Design Lead</div>
+          <div class="role-desc">Layout, visuals & branding</div>
+        </div>
+        <div class="role-item">
+          <div class="role-dot"></div>
+          <div class="role-name">Outreach Coordinator</div>
+          <div class="role-desc">Partnerships & distribution</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="subscribe" id="subscribe">
+  <div class="section-header" style="justify-content:center; margin-bottom:1.5rem;">
+    <span class="section-eyebrow">Stay Informed</span>
+  </div>
+  <h2 class="section-title fade-up">Get each issue in your inbox.</h2>
+  <p class="subscribe-body fade-up">New issues delivered free, every quarter. No spam — just rigorous economics writing from the next generation.</p>
+  <form class="subscribe-form fade-up" id="subscribe-form" novalidate>
+    <input type="text"  placeholder="Your name"      id="subscribe-name"  autocomplete="name">
+    <input type="email" placeholder="your@email.com" id="subscribe-input" autocomplete="email" required>
+    <button type="submit" id="subscribe-btn">Subscribe</button>
+  </form>
+  <div class="subscribe-status" id="subscribe-status"></div>
+  <p class="subscribe-note">Free forever. Unsubscribe anytime.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">The Economic <span>Clarity</span></div>
+    <div class="footer-copy">© 2025 The Economic Clarity. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#top">Home</a>
+      <a href="articles.html">Articles</a>
+      <a href="#submit">Submit</a>
+      <a href="#team">Join</a>
+      <a href="mailto:ayaankhandelwal123@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+        // After scrolling, reveal any fade-up elements now in viewport
+        setTimeout(() => {
+          document.querySelectorAll('.fade-up').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              el.classList.add('visible');
+            }
+          });
+        }, 600);
+      }
+    });
+  });
+
+  // Mark elements below the fold for animation; above-fold elements stay visible
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  document.querySelectorAll('.fade-up').forEach(el => {
+    if (el.getBoundingClientRect().top > vh) el.classList.add('animate');
+  });
+
+  function revealInView() {
+    document.querySelectorAll('.fade-up.animate').forEach(el => {
+      if (el.getBoundingClientRect().top < (window.innerHeight || document.documentElement.clientHeight)) {
+        el.classList.add('visible');
+      }
+    });
+  }
+  window.addEventListener('scroll', revealInView, { passive: true });
+
+  // ── Hero card: show latest article from archive ──
+  function escHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  (async () => {
+    try {
+      const r = await fetch('/api/articles');
+      if (!r.ok) return;
+      const list = await r.json();
+      if (!Array.isArray(list) || list.length === 0) return;
+      const a = list[0];
+      const card  = document.getElementById('hero-card');
+      card.href = 'article.html?id=' + encodeURIComponent(a.id);
+      document.getElementById('hero-card-tag').textContent     = a.category || 'Economics';
+      document.getElementById('hero-card-title').textContent   = a.title || '';
+      document.getElementById('hero-card-excerpt').textContent = a.excerpt || '';
+      document.getElementById('hero-card-meta').innerHTML =
+        escHtml(a.author || '') + ' <span>·</span> ' + escHtml(a.readtime || '') +
+        ' <span>·</span> ' + escHtml(a.category || '');
+    } catch {}
+  })();
+
+  // ── Article submission (POST /api/submit) ──
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const articleForm  = document.getElementById('article-form');
+  const submitBtn    = articleForm.querySelector('.form-submit');
+  const submitStatus = document.getElementById('submit-status');
+
+  function showSubmitStatus(msg, kind) {
+    submitStatus.textContent = msg;
+    submitStatus.className = 'form-status ' + (kind === 'ok' ? 'is-ok' : 'is-error');
+  }
+
+  articleForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const payload = {
+      name:          articleForm.name.value.trim(),
+      email:         articleForm.email.value.trim(),
+      school:        articleForm.school.value.trim(),
+      article_title: articleForm.article_title.value.trim(),
+      topic:         articleForm.topic.value,
+      abstract:      articleForm.abstract.value.trim(),
+    };
+    if (!payload.name || !payload.article_title) {
+      showSubmitStatus('Please fill in your name and the article title.', 'error');
+      return;
+    }
+    if (!EMAIL_RE.test(payload.email)) {
+      showSubmitStatus('Please enter a valid email address.', 'error');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Sending…';
+    submitStatus.style.display = 'none';
+
+    try {
+      const r = await fetch('/api/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok) {
+        showSubmitStatus('✓ Submission received. We\'ll be in touch at ' + payload.email + '.', 'ok');
+        articleForm.reset();
+        submitBtn.textContent = 'Submitted';
+      } else if (r.status === 429) {
+        showSubmitStatus('Too many submissions in a short time — please wait a minute and try again.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      } else {
+        showSubmitStatus((data && data.message) || 'Something went wrong. Please try again or email ayaankhandelwal123@gmail.com directly.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    } catch (e) {
+      showSubmitStatus('Network error — please check your connection and try again.', 'error');
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  });
+
+  // ── Subscribe (POST /api/subscribe) ──
+  const subForm   = document.getElementById('subscribe-form');
+  const subBtn    = document.getElementById('subscribe-btn');
+  const subInput  = document.getElementById('subscribe-input');
+  const subName   = document.getElementById('subscribe-name');
+  const subStatus = document.getElementById('subscribe-status');
+
+  function showSubStatus(msg, kind) {
+    subStatus.textContent = msg;
+    subStatus.className = 'subscribe-status ' + (kind === 'ok' ? 'is-ok' : 'is-error');
+  }
+
+  subForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email = subInput.value.trim();
+    const name  = subName.value.trim();
+    if (!EMAIL_RE.test(email)) {
+      showSubStatus('Please enter a valid email.', 'error');
+      return;
+    }
+    subBtn.disabled = true;
+    const originalText = subBtn.textContent;
+    subBtn.textContent = 'Subscribing…';
+    try {
+      const r = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name }),
+      });
+      if (r.ok) {
+        showSubStatus('✓ Subscribed. Thank you' + (name ? ', ' + name : '') + '.', 'ok');
+        subInput.disabled = true;
+        subName.disabled  = true;
+        subBtn.textContent = 'Subscribed';
+      } else {
+        showSubStatus('Could not subscribe — please try again.', 'error');
+        subBtn.disabled = false;
+        subBtn.textContent = originalText;
+      }
+    } catch (err) {
+      showSubStatus('Network error. Please try again.', 'error');
+      subBtn.disabled = false;
+      subBtn.textContent = originalText;
+    }
+  });
+</script>
+</body>
+</html>
