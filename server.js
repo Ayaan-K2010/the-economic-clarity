@@ -3,7 +3,7 @@
 require('dotenv').config();
 
 const express = require('express');
-const Database = require('better-sqlite3');
+const { createClient } = require('@libsql/client');
 const bcrypt = require('bcryptjs');
 const nodemailer = require('nodemailer');
 const cookieParser = require('cookie-parser');
@@ -32,50 +32,67 @@ if (!ADMIN_PASSWORD) {
 const ADMIN_PASSWORD_HASH = ADMIN_PASSWORD ? bcrypt.hashSync(ADMIN_PASSWORD, 10) : null;
 
 // ──────────────────────────────────────────────────────────────
-// Database
+// Database (Turso / libsql; falls back to a local file in dev)
 // ──────────────────────────────────────────────────────────────
 const DB_DIR  = path.join(__dirname, 'db');
 const DB_PATH = path.join(DB_DIR, 'clarity.db');
 if (!fs.existsSync(DB_DIR)) fs.mkdirSync(DB_DIR, { recursive: true });
 
-const db = new Database(DB_PATH);
-db.pragma('journal_mode = WAL');
-db.exec(`
-	CREATE TABLE IF NOT EXISTS articles (
-		id         TEXT PRIMARY KEY,
-		title      TEXT NOT NULL,
-		author     TEXT NOT NULL,
-		excerpt    TEXT NOT NULL,
-		category   TEXT NOT NULL,
-		readtime   TEXT NOT NULL,
-		content    TEXT NOT NULL,
-		image_url  TEXT,
-		created_at TEXT NOT NULL DEFAULT (datetime('now'))
-	);
+const TURSO_URL   = process.env.TURSO_DATABASE_URL || '';
+const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN   || '';
+const dbUrl       = TURSO_URL || `file:${DB_PATH}`;
+if (TURSO_URL) console.log(`🗄️  Using Turso DB at ${TURSO_URL.replace(/\/\/[^@]+@/, '//***@')}`);
+else            console.log(`🗄️  Using local SQLite file at ${DB_PATH}`);
 
-	CREATE TABLE IF NOT EXISTS submissions (
-		id            TEXT PRIMARY KEY,
-		name          TEXT NOT NULL,
-		email         TEXT NOT NULL,
-		school        TEXT,
-		article_title TEXT NOT NULL,
-		topic         TEXT,
-		abstract      TEXT,
-		created_at    TEXT NOT NULL DEFAULT (datetime('now'))
-	);
+const db = createClient({
+	url: dbUrl,
+	authToken: TURSO_TOKEN || undefined,
+});
 
-	CREATE TABLE IF NOT EXISTS subscribers (
-		email      TEXT PRIMARY KEY,
-		name       TEXT,
-		created_at TEXT NOT NULL DEFAULT (datetime('now'))
-	);
-`);
+// Convert a libsql ResultSet into an array of plain JSON-friendly objects.
+function rows(result) {
+	const cols = result.columns;
+	return result.rows.map(r => {
+		const o = {};
+		for (const c of cols) o[c] = r[c];
+		return o;
+	});
+}
 
-// Migration: add `name` column to existing subscribers tables that predate it.
-{
-	const cols = db.prepare(`PRAGMA table_info(subscribers)`).all().map(c => c.name);
+async function initSchema() {
+	await db.batch([
+		`CREATE TABLE IF NOT EXISTS articles (
+			id         TEXT PRIMARY KEY,
+			title      TEXT NOT NULL,
+			author     TEXT NOT NULL,
+			excerpt    TEXT NOT NULL,
+			category   TEXT NOT NULL,
+			readtime   TEXT NOT NULL,
+			content    TEXT NOT NULL,
+			image_url  TEXT,
+			created_at TEXT NOT NULL DEFAULT (datetime('now'))
+		)`,
+		`CREATE TABLE IF NOT EXISTS submissions (
+			id            TEXT PRIMARY KEY,
+			name          TEXT NOT NULL,
+			email         TEXT NOT NULL,
+			school        TEXT,
+			article_title TEXT NOT NULL,
+			topic         TEXT,
+			abstract      TEXT,
+			created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+		)`,
+		`CREATE TABLE IF NOT EXISTS subscribers (
+			email      TEXT PRIMARY KEY,
+			name       TEXT,
+			created_at TEXT NOT NULL DEFAULT (datetime('now'))
+		)`,
+	], 'write');
+
+	// Migration: add `name` column to subscriber tables created before it existed.
+	const cols = rows(await db.execute(`PRAGMA table_info(subscribers)`)).map(c => c.name);
 	if (!cols.includes('name')) {
-		db.exec(`ALTER TABLE subscribers ADD COLUMN name TEXT`);
+		await db.execute(`ALTER TABLE subscribers ADD COLUMN name TEXT`);
 	}
 }
 
@@ -168,16 +185,20 @@ const CATEGORIES = new Set([
 // ──────────────────────────────────────────────────────────────
 // Public API
 // ──────────────────────────────────────────────────────────────
-app.get('/api/articles', (_req, res) => {
-	const rows = db.prepare(`
+app.get('/api/articles', async (_req, res) => {
+	const result = await db.execute(`
 		SELECT id, title, author, excerpt, category, readtime, image_url, created_at
 		FROM articles ORDER BY created_at DESC
-	`).all();
-	res.json(rows);
+	`);
+	res.json(rows(result));
 });
 
-app.get('/api/articles/:id', (req, res) => {
-	const a = db.prepare('SELECT * FROM articles WHERE id = ?').get(req.params.id);
+app.get('/api/articles/:id', async (req, res) => {
+	const result = await db.execute({
+		sql: 'SELECT * FROM articles WHERE id = ?',
+		args: [req.params.id],
+	});
+	const a = rows(result)[0];
 	if (!a) return res.status(404).json({ error: 'not_found' });
 	res.json(a);
 });
@@ -201,10 +222,11 @@ app.post('/api/submit', submitLimiter, async (req, res) => {
 	if (errs.length) return res.status(400).json({ error: 'invalid', fields: errs });
 
 	const id = 's_' + crypto.randomBytes(8).toString('hex');
-	db.prepare(`
-		INSERT INTO submissions (id, name, email, school, article_title, topic, abstract)
-		VALUES (?, ?, ?, ?, ?, ?, ?)
-	`).run(id, name, email, school, article_title, topic, abstract);
+	await db.execute({
+		sql: `INSERT INTO submissions (id, name, email, school, article_title, topic, abstract)
+		      VALUES (?, ?, ?, ?, ?, ?, ?)`,
+		args: [id, name, email, school, article_title, topic, abstract],
+	});
 
 	const text = [
 		'New article submission via the website.',
@@ -241,10 +263,11 @@ app.post('/api/subscribe', submitLimiter, async (req, res) => {
 		return res.status(400).json({ error: 'invalid_name' });
 	}
 	// Upsert: insert if new, update name if it changed for an existing email.
-	db.prepare(`
-		INSERT INTO subscribers (email, name) VALUES (?, ?)
-		ON CONFLICT(email) DO UPDATE SET name = COALESCE(NULLIF(excluded.name, ''), subscribers.name)
-	`).run(email, name || null);
+	await db.execute({
+		sql: `INSERT INTO subscribers (email, name) VALUES (?, ?)
+		      ON CONFLICT(email) DO UPDATE SET name = COALESCE(NULLIF(excluded.name, ''), subscribers.name)`,
+		args: [email, name || null],
+	});
 	try {
 		await sendAdminMail({
 			subject: '[Clarity] New subscriber',
@@ -283,7 +306,7 @@ app.get('/api/admin/me', (req, res) => {
 	res.json({ authenticated: verify(req.cookies.session) === 'admin' });
 });
 
-app.post('/api/admin/articles', requireAdmin, (req, res) => {
+app.post('/api/admin/articles', requireAdmin, async (req, res) => {
 	const body = req.body || {};
 	const title     = String(body.title     || '').trim();
 	const author    = String(body.author    || '').trim();
@@ -304,26 +327,35 @@ app.post('/api/admin/articles', requireAdmin, (req, res) => {
 	if (errs.length) return res.status(400).json({ error: 'invalid', fields: errs });
 
 	const id = 'a_' + Date.now().toString(36) + '_' + crypto.randomBytes(3).toString('hex');
-	db.prepare(`
-		INSERT INTO articles (id, title, author, excerpt, category, readtime, content, image_url)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-	`).run(id, title, author, excerpt, category, readtime, content, image_url);
-
-	res.json(db.prepare('SELECT * FROM articles WHERE id = ?').get(id));
+	await db.execute({
+		sql: `INSERT INTO articles (id, title, author, excerpt, category, readtime, content, image_url)
+		      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+		args: [id, title, author, excerpt, category, readtime, content, image_url],
+	});
+	const fetched = rows(await db.execute({
+		sql: 'SELECT * FROM articles WHERE id = ?',
+		args: [id],
+	}))[0];
+	res.json(fetched);
 });
 
-app.delete('/api/admin/articles/:id', requireAdmin, (req, res) => {
-	const info = db.prepare('DELETE FROM articles WHERE id = ?').run(req.params.id);
-	if (info.changes === 0) return res.status(404).json({ error: 'not_found' });
+app.delete('/api/admin/articles/:id', requireAdmin, async (req, res) => {
+	const info = await db.execute({
+		sql: 'DELETE FROM articles WHERE id = ?',
+		args: [req.params.id],
+	});
+	if (info.rowsAffected === 0) return res.status(404).json({ error: 'not_found' });
 	res.json({ ok: true });
 });
 
-app.get('/api/admin/submissions', requireAdmin, (_req, res) => {
-	res.json(db.prepare('SELECT * FROM submissions ORDER BY created_at DESC').all());
+app.get('/api/admin/submissions', requireAdmin, async (_req, res) => {
+	const result = await db.execute('SELECT * FROM submissions ORDER BY created_at DESC');
+	res.json(rows(result));
 });
 
-app.get('/api/admin/subscribers', requireAdmin, (_req, res) => {
-	res.json(db.prepare('SELECT email, name, created_at FROM subscribers ORDER BY created_at DESC').all());
+app.get('/api/admin/subscribers', requireAdmin, async (_req, res) => {
+	const result = await db.execute('SELECT email, name, created_at FROM subscribers ORDER BY created_at DESC');
+	res.json(rows(result));
 });
 
 // ──────────────────────────────────────────────────────────────
@@ -331,7 +363,15 @@ app.get('/api/admin/subscribers', requireAdmin, (_req, res) => {
 // ──────────────────────────────────────────────────────────────
 app.use('/api', (_req, res) => res.status(404).json({ error: 'not_found' }));
 
-app.listen(PORT, () => {
-	console.log(`✓ The Economic Clarity running at http://localhost:${PORT}`);
-	console.log(`  admin panel → http://localhost:${PORT}/admin`);
-});
+(async () => {
+	try {
+		await initSchema();
+	} catch (e) {
+		console.error('❌ DB init failed:', e.message);
+		process.exit(1);
+	}
+	app.listen(PORT, () => {
+		console.log(`✓ The Economic Clarity running at http://localhost:${PORT}`);
+		console.log(`  admin panel → http://localhost:${PORT}/admin`);
+	});
+})();
