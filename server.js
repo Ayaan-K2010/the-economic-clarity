@@ -107,6 +107,11 @@ if (SMTP_USER && SMTP_PASS) {
 		port: SMTP_PORT,
 		secure: SMTP_PORT === 465,
 		auth: { user: SMTP_USER, pass: SMTP_PASS },
+		// Fail fast if Gmail rejects creds or the network is slow,
+		// instead of letting requests hang for 60+ seconds.
+		connectionTimeout: 10_000,
+		greetingTimeout:   10_000,
+		socketTimeout:     15_000,
 	});
 	mailConfigured = true;
 	console.log(`📧 SMTP configured via ${SMTP_HOST}:${SMTP_PORT}`);
@@ -243,13 +248,12 @@ app.post('/api/submit', submitLimiter, async (req, res) => {
 		`(submission id: ${id})`,
 	].join('\n');
 
-	try {
-		await sendAdminMail({ subject: `[Clarity] Submission: ${article_title}`, replyTo: email, text });
-		res.json({ ok: true, id });
-	} catch (e) {
-		console.error('submit mail failed:', e.message);
-		res.status(502).json({ error: 'email_failed', message: 'Your submission was saved but the email notification failed. We still have your submission — please also email ' + ADMIN_EMAIL + ' directly.' });
-	}
+	// Save first, respond immediately, send mail in the background.
+	// Mail failure does NOT fail the request — the row is already in the DB
+	// and visible in /admin → Submissions.
+	res.json({ ok: true, id });
+	sendAdminMail({ subject: `[Clarity] Submission: ${article_title}`, replyTo: email, text })
+		.catch(e => console.error('submit mail failed:', e.message));
 });
 
 app.post('/api/subscribe', submitLimiter, async (req, res) => {
@@ -268,15 +272,12 @@ app.post('/api/subscribe', submitLimiter, async (req, res) => {
 		      ON CONFLICT(email) DO UPDATE SET name = COALESCE(NULLIF(excluded.name, ''), subscribers.name)`,
 		args: [email, name || null],
 	});
-	try {
-		await sendAdminMail({
-			subject: '[Clarity] New subscriber',
-			text: `New subscriber:\nName:  ${name || '—'}\nEmail: ${email}`,
-		});
-	} catch (e) {
-		console.error('subscribe mail failed:', e.message); // non-fatal
-	}
+	// Respond immediately; send mail in the background.
 	res.json({ ok: true });
+	sendAdminMail({
+		subject: '[Clarity] New subscriber',
+		text: `New subscriber:\nName:  ${name || '—'}\nEmail: ${email}`,
+	}).catch(e => console.error('subscribe mail failed:', e.message));
 });
 
 // ──────────────────────────────────────────────────────────────
