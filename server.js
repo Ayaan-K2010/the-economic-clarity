@@ -38,11 +38,16 @@ const DB_DIR  = path.join(__dirname, 'db');
 const DB_PATH = path.join(DB_DIR, 'clarity.db');
 if (!fs.existsSync(DB_DIR)) fs.mkdirSync(DB_DIR, { recursive: true });
 
-const TURSO_URL   = process.env.TURSO_DATABASE_URL || '';
-const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN   || '';
+// Trim because env-var paste often includes trailing whitespace or newlines.
+const TURSO_URL   = (process.env.TURSO_DATABASE_URL || '').trim();
+const TURSO_TOKEN = (process.env.TURSO_AUTH_TOKEN   || '').trim();
 const dbUrl       = TURSO_URL || `file:${DB_PATH}`;
-if (TURSO_URL) console.log(`🗄️  Using Turso DB at ${TURSO_URL.replace(/\/\/[^@]+@/, '//***@')}`);
-else            console.log(`🗄️  Using local SQLite file at ${DB_PATH}`);
+if (TURSO_URL) {
+	console.log(`🗄️  Using Turso DB at ${TURSO_URL.replace(/\/\/[^@]+@/, '//***@')}`);
+	console.log(`   (token length: ${TURSO_TOKEN.length} chars — Turso tokens are ~200+ chars; if much shorter, your token was truncated)`);
+} else {
+	console.log(`🗄️  Using local SQLite file at ${DB_PATH}`);
+}
 
 const db = createClient({
 	url: dbUrl,
